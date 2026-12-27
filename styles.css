@@ -232,6 +232,18 @@ body {
   align-items: start;
 }
 
+@media (min-width: 761px) {
+  .editorial-grid {
+    grid-template-columns: minmax(220px, 0.72fr) minmax(300px, 1fr);
+    align-items: start;
+  }
+
+  .photostrip-wrap {
+    justify-self: center;
+    width: min(320px, 100%);
+  }
+}
+
 .photostrip-wrap {
   border-radius: var(--radius);
   overflow: hidden;
