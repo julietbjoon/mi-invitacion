@@ -1,24 +1,15 @@
-const album = document.getElementById("album");
+const sleeveBtn = document.getElementById("sleeveBtn");
 const toggleBtn = document.getElementById("toggleBtn");
 const hint = document.getElementById("hint");
-const rsvpBtn = document.querySelector(".rsvp-btn");
 
-function setAlbumState(isOpen) {
-  album.classList.toggle("is-open", isOpen);
-  album.setAttribute("aria-expanded", String(isOpen));
-  toggleBtn.textContent = isOpen ? "Cerrar álbum" : "Abrir álbum";
-  hint.style.opacity = isOpen ? "0" : "1";
+function toggleVinyl() {
+  const isOpen = sleeveBtn.classList.toggle("is-open");
+  sleeveBtn.setAttribute("aria-expanded", String(isOpen));
+  toggleBtn.textContent = isOpen ? "Guardar disco" : "Sacar disco";
+  hint.textContent = isOpen
+    ? "Desliza hacia abajo para ver la invitación"
+    : "Toca la portada para sacar el disco";
 }
 
-function toggleAlbum() {
-  const willOpen = !album.classList.contains("is-open");
-  setAlbumState(willOpen);
-}
-
-album.addEventListener("click", toggleAlbum);
-toggleBtn.addEventListener("click", toggleAlbum);
-
-// Evita que al pulsar el botón de RSVP se cierre el álbum
-rsvpBtn.addEventListener("click", (event) => {
-  event.stopPropagation();
-});
+sleeveBtn.addEventListener("click", toggleVinyl);
+toggleBtn.addEventListener("click", toggleVinyl);
