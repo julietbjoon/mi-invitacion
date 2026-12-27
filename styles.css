@@ -229,7 +229,7 @@ body {
   display: grid;
   grid-template-columns: minmax(260px, 1.05fr) minmax(280px, 1fr);
   gap: 32px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .photostrip-wrap {
@@ -241,8 +241,9 @@ body {
 
 .photostrip-wrap img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
   display: block;
 }
 
