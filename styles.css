@@ -7,7 +7,9 @@
   --radius: 10px;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -25,8 +27,9 @@ body {
 
 /* --- SECCIÓN 1: HERO / VINILO A GRAN ESCALA --- */
 .hero {
+  min-height: 100vh;
   min-height: 100dvh;
-  padding: 28px 16px 32px;
+  padding: 24px 16px 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,17 +49,17 @@ body {
 
 .record-stage {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1200px;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 8px 0;
+  overflow: visible;
 }
 
 .record-sleeve {
   position: relative;
-  /* Ocupa el máximo posible dentro del alto y ancho disponibles */
-  width: min(560px, 62dvh, 84vw);
+  width: clamp(240px, 46vw, 520px);
   aspect-ratio: 1 / 1;
   padding: 0;
   border: 0;
@@ -67,7 +70,7 @@ body {
 }
 
 .record-sleeve.is-open {
-  transform: translateX(-24%);
+  transform: translateX(-22%);
 }
 
 .sleeve-front {
@@ -90,15 +93,16 @@ body {
 
 .vinyl-disc {
   position: absolute;
-  top: 2.5%;
-  left: 2.5%;
-  width: 95%;
-  height: 95%;
+  top: 3%;
+  left: 3%;
+  width: 94%;
+  height: 94%;
   border-radius: 50%;
   z-index: 1;
-  transform: translateX(0) rotate(0deg);
+  transform: translate3d(0, 0, 0) rotate(0deg);
   transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+  will-change: transform;
 }
 
 .vinyl-disc img {
@@ -110,7 +114,7 @@ body {
 }
 
 .record-sleeve.is-open .vinyl-disc {
-  transform: translateX(58%) rotate(125deg);
+  transform: translate3d(52%, 0, 0) rotate(125deg);
 }
 
 .hint {
@@ -191,7 +195,6 @@ body {
   color: var(--muted);
 }
 
-/* Dos columnas: photostrip a la izquierda, tarjetas apiladas a la derecha */
 .editorial-grid {
   display: grid;
   grid-template-columns: minmax(260px, 1.05fr) minmax(280px, 1fr);
@@ -303,15 +306,15 @@ body {
 /* Ajuste para móvil */
 @media (max-width: 760px) {
   .record-sleeve {
-    width: min(340px, 68vw);
+    width: min(320px, 66vw);
   }
 
   .record-sleeve.is-open {
-    transform: translateX(-20%);
+    transform: translateX(-18%);
   }
 
   .record-sleeve.is-open .vinyl-disc {
-    transform: translateX(52%) rotate(125deg);
+    transform: translate3d(48%, 0, 0) rotate(125deg);
   }
 
   .editorial-grid {
