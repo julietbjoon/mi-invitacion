@@ -7,51 +7,89 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="scene">
-    <p class="hint" id="hint">Toca la portada para abrir</p>
+  <main class="page">
+    <!-- SECCIÓN 1: Portada con disco de vinilo deslizable -->
+    <section class="hero">
+      <p class="eyebrow">SAVE THE DATE</p>
 
-    <div class="album-wrapper">
-      <button
-        class="album"
-        id="album"
-        type="button"
-        aria-expanded="false"
-        aria-label="Abrir invitación"
-      >
-        <!-- Cara interior (lo que se ve al abrir la tapa) -->
-        <div class="face inside">
-          <img src="assets/interior.png" alt="Detalles del evento y tira de fotos" />
-        </div>
+      <div class="record-stage">
+        <button
+          class="record-sleeve"
+          id="sleeveBtn"
+          type="button"
+          aria-expanded="false"
+          aria-label="Sacar el disco de vinilo"
+        >
+          <!-- Disco que sale hacia la derecha -->
+          <div class="vinyl-disc" aria-hidden="true">
+            <img src="assets/vinilo.png" alt="Disco de vinilo" />
+          </div>
 
-        <!-- Tapa / portada que gira hacia la derecha -->
-        <div class="cover-hinge">
-          <div class="face cover-front">
-            <img src="assets/portada.png" alt="Portada de la invitación" />
+          <!-- Funda / Portada del álbum -->
+          <div class="sleeve-front">
+            <img src="assets/portada.png" alt="Portada del álbum" />
           </div>
-          <!-- Reverso de la tapa (visible al abrirse hacia la derecha) -->
-          <div class="face cover-back">
-            <div class="cover-back-content">
-              <p class="back-eyebrow">SAVE THE DATE</p>
-              <h2 class="back-title">¡Nos casamos!</h2>
-              <p class="back-note">Desliza o pulsa el botón para confirmar asistencia</p>
-              <!-- Cambia el enlace por tu Google Forms o Typeform -->
-              <a
-                class="rsvp-btn"
-                href="https://forms.google.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Confirmar asistencia
-              </a>
-            </div>
-          </div>
-        </div>
+        </button>
+      </div>
+
+      <p class="hint" id="hint">Toca la portada para sacar el disco</p>
+
+      <button class="toggle-btn" id="toggleBtn" type="button">
+        Sacar disco
       </button>
-    </div>
 
-    <button class="toggle-btn" id="toggleBtn" type="button">
-      Abrir álbum
-    </button>
+      <a class="scroll-cue" href="#detalles">
+        Desliza para ver los detalles ↓
+      </a>
+    </section>
+
+    <!-- SECCIÓN 2: Información de la boda al hacer scroll -->
+    <section class="details" id="detalles">
+      <div class="details-inner">
+        <p class="eyebrow">EL GRAN DÍA</p>
+        <h1 class="names">Nombre &amp; Nombre</h1>
+        <p class="date-line">14 de junio de 2026 · Barcelona</p>
+
+        <!-- Tira de fotos o lámina interior hecha en Canva -->
+        <div class="photostrip-wrap">
+          <img src="assets/interior.png" alt="Tira de fotos y detalles de la boda" />
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h2>Ceremonia</h2>
+            <p>17:30 h</p>
+            <p class="muted">Nombre de la iglesia o lugar<br />Dirección exacta</p>
+          </article>
+
+          <article class="info-card">
+            <h2>Celebración</h2>
+            <p>19:30 h</p>
+            <p class="muted">Nombre de la masía o restaurante<br />Dirección exacta</p>
+          </article>
+
+          <article class="info-card">
+            <h2>Dress Code</h2>
+            <p>Etiqueta / Formal</p>
+            <p class="muted">Colores sugeridos o cualquier nota útil.</p>
+          </article>
+        </div>
+
+        <div class="rsvp-box">
+          <h2>Confirmar asistencia</h2>
+          <p class="muted">Por favor, confírmanos antes del 1 de mayo de 2026.</p>
+          <!-- Cambia este enlace por tu Google Forms o Typeform -->
+          <a
+            class="rsvp-btn"
+            href="https://forms.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ir al formulario RSVP
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="script.js"></script>
