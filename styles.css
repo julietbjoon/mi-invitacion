@@ -37,11 +37,11 @@ body::before {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.35;
+  /* opacity: 0.35;*/
   pointer-events: none;
 }
 
-/* Capa 2: velo claro encima de la foto */
+/* Capa 2: velo claro encima de la foto 
 body::after {
   content: "";
   position: fixed;
@@ -49,7 +49,7 @@ body::after {
   z-index: 0;
   background: rgba(246, 242, 236, 0.55);
   pointer-events: none;
-}
+}*/
 
 /* Capa 3: todo el contenido por encima */
 .page {
@@ -154,7 +154,7 @@ body::after {
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  animation: vinyl-spin 6s linear infinite;
+  animation: vinyl-spin 14s linear infinite;
   animation-play-state: paused;
 }
 
