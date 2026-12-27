@@ -101,9 +101,14 @@ body::after {
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-  .record-sleeve.is-open .vinyl-disc {
+.record-sleeve.is-open .vinyl-disc {
     transform: translate3d(48%, 0, 0);
   }
+
+.record-sleeve.is-open .cassette-item {
+  opacity: 1;
+  transition-delay: 0.16s;
+}
 
 .sleeve-front {
   position: relative;
