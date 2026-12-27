@@ -1,10 +1,59 @@
-<div class="scene">
-  <button class="album" id="album" aria-expanded="false" aria-label="Abrir álbum">
-    <div class="inside">
-      <img src="assets/interior.png" alt="Detalles del enlace y tira de fotos" />
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save the Date</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="scene">
+    <p class="hint" id="hint">Toca la portada para abrir</p>
+
+    <div class="album-wrapper">
+      <button
+        class="album"
+        id="album"
+        type="button"
+        aria-expanded="false"
+        aria-label="Abrir invitación"
+      >
+        <!-- Cara interior (lo que se ve al abrir la tapa) -->
+        <div class="face inside">
+          <img src="assets/interior.png" alt="Detalles del evento y tira de fotos" />
+        </div>
+
+        <!-- Tapa / portada que gira hacia la derecha -->
+        <div class="cover-hinge">
+          <div class="face cover-front">
+            <img src="assets/portada.png" alt="Portada de la invitación" />
+          </div>
+          <!-- Reverso de la tapa (visible al abrirse hacia la derecha) -->
+          <div class="face cover-back">
+            <div class="cover-back-content">
+              <p class="back-eyebrow">SAVE THE DATE</p>
+              <h2 class="back-title">¡Nos casamos!</h2>
+              <p class="back-note">Desliza o pulsa el botón para confirmar asistencia</p>
+              <!-- Cambia el enlace por tu Google Forms o Typeform -->
+              <a
+                class="rsvp-btn"
+                href="https://forms.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Confirmar asistencia
+              </a>
+            </div>
+          </div>
+        </div>
+      </button>
     </div>
-    <div class="cover">
-      <img src="assets/portada.png" alt="Portada tipo vinilo" />
-    </div>
-  </button>
-</div>
+
+    <button class="toggle-btn" id="toggleBtn" type="button">
+      Abrir álbum
+    </button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
