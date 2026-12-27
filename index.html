@@ -34,51 +34,56 @@
 
       <p class="hint" id="hint">Toca la portada para sacar el disco</p>
 
-      <button class="toggle-btn" id="toggleBtn" type="button">
-        Sacar disco
-      </button>
-
-      <a class="scroll-cue" href="#detalles">
-        Desliza para ver los detalles ↓
-      </a>
+      <div class="hero-actions">
+        <button class="toggle-btn" id="toggleBtn" type="button">
+          Sacar disco
+        </button>
+        <a class="scroll-cue" href="#detalles">
+          Desliza para ver los detalles ↓
+        </a>
+      </div>
     </section>
 
     <!-- SECCIÓN 2: Información de la boda al hacer scroll -->
     <section class="details" id="detalles">
       <div class="details-inner">
-        <p class="eyebrow">EL GRAN DÍA</p>
-        <h1 class="names">Nombre &amp; Nombre</h1>
-        <p class="date-line">14 de junio de 2026 · Barcelona</p>
+        <header class="details-header">
+          <p class="eyebrow">EL GRAN DÍA</p>
+          <h1 class="names">Nombre &amp; Nombre</h1>
+          <p class="date-line">14 de junio de 2026 · Barcelona</p>
+        </header>
 
-        <!-- Tira de fotos o lámina interior hecha en Canva -->
-        <div class="photostrip-wrap">
-          <img src="assets/interior.png" alt="Tira de fotos y detalles de la boda" />
+        <!-- Photostrip a la izquierda + bloques apilados a la derecha -->
+        <div class="editorial-grid">
+          <div class="photostrip-wrap">
+            <img src="assets/interior.png" alt="Tira de fotos photobooth" />
+          </div>
+
+          <div class="info-stack">
+            <article class="info-card">
+              <h2>Ceremonia</h2>
+              <p>17:30 h</p>
+              <p class="muted">Nombre de la iglesia o lugar<br />Dirección exacta</p>
+            </article>
+
+            <article class="info-card">
+              <h2>Celebración</h2>
+              <p>19:30 h</p>
+              <p class="muted">Nombre de la masía o restaurante<br />Dirección exacta</p>
+            </article>
+
+            <article class="info-card">
+              <h2>Dress Code</h2>
+              <p>Etiqueta / Formal</p>
+              <p class="muted">Colores sugeridos o cualquier nota útil.</p>
+            </article>
+          </div>
         </div>
 
-        <div class="info-grid">
-          <article class="info-card">
-            <h2>Ceremonia</h2>
-            <p>17:30 h</p>
-            <p class="muted">Nombre de la iglesia o lugar<br />Dirección exacta</p>
-          </article>
-
-          <article class="info-card">
-            <h2>Celebración</h2>
-            <p>19:30 h</p>
-            <p class="muted">Nombre de la masía o restaurante<br />Dirección exacta</p>
-          </article>
-
-          <article class="info-card">
-            <h2>Dress Code</h2>
-            <p>Etiqueta / Formal</p>
-            <p class="muted">Colores sugeridos o cualquier nota útil.</p>
-          </article>
-        </div>
-
+        <!-- Formulario / RSVP al final (igual que antes) -->
         <div class="rsvp-box">
           <h2>Confirmar asistencia</h2>
           <p class="muted">Por favor, confírmanos antes del 1 de mayo de 2026.</p>
-          <!-- Cambia este enlace por tu Google Forms o Typeform -->
           <a
             class="rsvp-btn"
             href="https://forms.google.com"
@@ -88,6 +93,11 @@
             Ir al formulario RSVP
           </a>
         </div>
+
+        <!-- Foto final debajo del formulario -->
+        <figure class="final-photo-wrap">
+          <img src="assets/final.png" alt="Fotografía final de la pareja" />
+        </figure>
       </div>
     </section>
   </main>
