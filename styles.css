@@ -380,16 +380,34 @@ body::after {
 
 /* Ajuste para móvil */
 @media (max-width: 760px) {
-  .record-sleeve {
-    width: min(320px, 82vw);
+  .hero .eyebrow,
+  .hint,
+  .hero-actions {
+    position: relative;
+    z-index: 5; /* Siempre por encima del vinilo y la portada */
   }
 
+  .record-stage {
+    margin: 0;
+    transition: padding-bottom 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Cuando se abre, reservamos espacio abajo para que el disco NO tape los botones */
+  .record-stage:has(.record-sleeve.is-open) {
+    padding-bottom: 135px;
+  }
+
+  .record-sleeve {
+    width: min(290px, 78vw);
+  }
+
+  /* Ya no subimos la funda hacia arriba, así no tapa el SAVE THE DATE */
   .record-sleeve.is-open {
-    transform: translateY(-14%);
+    transform: translateY(0);
   }
 
   .record-sleeve.is-open .vinyl-disc {
-    transform: translate3d(0, 46%, 0);
+    transform: translate3d(0, 44%, 0);
   }
 
   .editorial-grid {
@@ -405,4 +423,39 @@ body::after {
   .photostrip-wrap img {
     max-height: none;
   }
+}
+/* Fondo blanco translúcido para textos fuera de las tarjetas */
+.hero .eyebrow,
+.hint,
+.scroll-cue,
+.details-header {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.hero .eyebrow,
+.hint,
+.scroll-cue {
+  padding: 6px 14px;
+}
+
+.details-header {
+  padding: 20px 28px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* Asegura que el botón "Sacar disco" también destaque sobre la foto */
+.toggle-btn {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(43, 38, 35, 0.2);
+}
+
+.toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.92);
 }
