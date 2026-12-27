@@ -218,7 +218,8 @@ body::after {
 /* --- SECCIÓN 2: DETALLES EDITORIALES --- */
 .details {
   padding: 76px 24px 96px;
-  background: var(--paper);
+  background: rgba(253, 251, 247, 0.72);
+  backdrop-filter: blur(2px);
   border-top: 1px solid rgba(43, 38, 35, 0.08);
 }
 
