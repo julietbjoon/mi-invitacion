@@ -423,6 +423,14 @@ body::after {
   .photostrip-wrap img {
     max-height: none;
   }
+    .record-stage:has(.record-sleeve.is-open) {
+    padding-top: 95px;
+    padding-bottom: 135px;
+  }
+
+  .record-sleeve.is-open .cassette-item {
+    transform: translate3d(-32%, -58%, 0) rotate(-14deg) scale(0.96);
+  }
 }
 /* Fondo blanco translúcido para textos fuera de las tarjetas */
 .hero .eyebrow,
