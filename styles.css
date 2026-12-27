@@ -18,11 +18,37 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   background-color: var(--bg);
   color: var(--ink);
+  max-width: 100%;
   overflow-x: clip;
+}
+
+/* Foto de fondo fija a pantalla completa */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("assets/fondo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.22; /* Ajusta aquí la visibilidad de la foto (0.12 a 0.35) */
+  pointer-events: none;
+}
+
+/* Velo claro para que el texto siempre tenga buen contraste */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(246, 242, 236, 0.55);
+  pointer-events: none;
 }
 
 /* --- SECCIÓN 1: HERO / VINILO A GRAN ESCALA --- */
