@@ -11,156 +11,118 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  min-height: 100dvh;
   font-family: Georgia, "Times New Roman", serif;
   background-color: var(--bg);
   color: var(--ink);
   overflow-x: hidden;
 }
 
-.scene {
+/* --- SECCIÓN 1: HERO / VINILO --- */
+.hero {
   min-height: 100dvh;
+  padding: 40px 20px 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 24px 16px;
+  gap: 18px;
+  text-align: center;
 }
 
-.hint {
+.eyebrow {
   margin: 0;
-  font-size: 0.9rem;
-  letter-spacing: 0.06em;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
-  transition: opacity 0.3s ease;
 }
 
-/* Contenedor con perspectiva 3D */
-.album-wrapper {
-  perspective: 1800px;
+.record-stage {
   width: 100%;
   display: flex;
   justify-content: center;
+  padding: 12px 0;
 }
 
-.album {
+.record-sleeve {
   position: relative;
-  width: min(360px, 82vw);
-  aspect-ratio: 3 / 4;
+  width: min(320px, 76vw);
+  aspect-ratio: 1 / 1; /* Formato cuadrado de vinilo */
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
-  transform-style: preserve-3d;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   -webkit-tap-highlight-color: transparent;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Al abrirse, desplazamos ligeramente el álbum a la izquierda en escritorio
-   para que las dos caras abiertas queden centradas */
-.album.is-open {
+/* Al abrirse, desplazamos ligeramente la funda a la izquierda
+   para que funda + disco queden centrados */
+.record-sleeve.is-open {
   transform: translateX(-22%);
 }
 
-.face {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius);
+/* Portada / Funda del vinilo */
+.sleeve-front {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
   overflow: hidden;
-  backface-visibility: hidden;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
-}
-
-.inside {
+  z-index: 2;
   background: var(--paper);
-  z-index: 1;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.2);
 }
 
-.inside img,
-.cover-front img {
+.sleeve-front img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-/* Bisagra en el borde derecho */
-.cover-hinge {
+/* Disco de vinilo escondido detrás */
+.vinyl-disc {
   position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform-origin: right center;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 2;
+  top: 3%;
+  left: 3%;
+  width: 94%;
+  height: 94%;
+  border-radius: 50%;
+  z-index: 1;
+  transform: translateX(0) rotate(0deg);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
 }
 
-.album.is-open .cover-hinge {
-  transform: rotateY(168deg);
+.vinyl-disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
 }
 
-/* Reverso de la tapa (lo que ves a la derecha al abrir) */
-.cover-back {
-  background: var(--paper);
-  transform: rotateY(180deg);
-  display: grid;
-  place-items: center;
-  padding: 28px;
-  border-left: 1px solid rgba(0, 0, 0, 0.08);
+/* Al hacer clic, el disco sale hacia la derecha y gira */
+.record-sleeve.is-open .vinyl-disc {
+  transform: translateX(52%) rotate(110deg);
 }
 
-.cover-back-content {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.back-eyebrow {
-  margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
+.hint {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
   color: var(--muted);
-}
-
-.back-title {
-  margin: 0;
-  font-size: 1.7rem;
-  font-weight: normal;
-}
-
-.back-note {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.rsvp-btn {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 11px 22px;
-  border-radius: 999px;
-  background-color: var(--accent);
-  color: #fff;
-  text-decoration: none;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.rsvp-btn:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
 }
 
 .toggle-btn {
-  padding: 10px 20px;
+  padding: 10px 22px;
   border: 1px solid rgba(43, 38, 35, 0.25);
   border-radius: 999px;
   background: transparent;
@@ -175,17 +137,141 @@ body {
   background-color: rgba(43, 38, 35, 0.06);
 }
 
-/* Ajuste para pantallas pequeñas (móvil) */
-@media (max-width: 680px) {
-  .album {
-    width: min(300px, 72vw);
+.scroll-cue {
+  margin-top: 10px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.scroll-cue:hover {
+  color: var(--ink);
+}
+
+/* --- SECCIÓN 2: DETALLES AL HACER SCROLL --- */
+.details {
+  padding: 72px 20px 96px;
+  background: var(--paper);
+  border-top: 1px solid rgba(43, 38, 35, 0.08);
+}
+
+.details-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.names {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: normal;
+  letter-spacing: 0.01em;
+}
+
+.date-line {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.photostrip-wrap {
+  width: min(460px, 100%);
+  margin: 16px 0 8px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+}
+
+.photostrip-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.info-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.info-card {
+  padding: 24px 18px;
+  border: 1px solid rgba(43, 38, 35, 0.1);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.info-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: normal;
+}
+
+.info-card p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.rsvp-box {
+  margin-top: 24px;
+  padding: 32px 24px;
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid rgba(43, 38, 35, 0.1);
+}
+
+.rsvp-box h2 {
+  margin: 0 0 8px;
+  font-weight: normal;
+}
+
+.rsvp-box p {
+  margin: 0 0 18px;
+}
+
+.rsvp-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.rsvp-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Ajuste para móvil */
+@media (max-width: 640px) {
+  .record-sleeve {
+    width: min(260px, 68vw);
   }
 
-  .album.is-open {
-    transform: translateX(-8%) scale(0.92);
+  .record-sleeve.is-open {
+    transform: translateX(-18%);
   }
 
-  .album.is-open .cover-hinge {
-    transform: rotateY(155deg);
+  .record-sleeve.is-open .vinyl-disc {
+    transform: translateX(46%) rotate(110deg);
   }
 }
