@@ -349,23 +349,27 @@ body {
 /* Ajuste para móvil */
 @media (max-width: 760px) {
   .record-sleeve {
-    width: min(320px, 66vw);
+    width: min(260px, 62vw);
   }
 
   .record-sleeve.is-open {
-    transform: translateX(-18%);
+    transform: translateX(-14%);
   }
 
   .record-sleeve.is-open .vinyl-disc {
-    transform: translate3d(48%, 0, 0) rotate(125deg);
+    transform: translate3d(40%, 0, 0) rotate(125deg);
   }
 
   .editorial-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .photostrip-wrap {
+    width: min(280px, 85vw);
+    margin: 0 auto;
   }
 
   .photostrip-wrap img {
-    max-height: 620px;
+    max-height: none;
   }
 }
