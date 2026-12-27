@@ -3,9 +3,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggleBtn = document.querySelector(".toggle-btn");
   if (!sleeve) return;
 
-  let openedByScroll = false;
-  let lastScrollY = window.scrollY;
-
   const setOpen = (open) => {
     sleeve.classList.toggle("is-open", open);
     sleeve.setAttribute("aria-expanded", String(open));
@@ -14,23 +11,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // Mantener clic / botón por si alguien interactúa ahí
+  // Mantener clic / botón por si alguien quiere guardarlo o volver a sacarlo
   sleeve.addEventListener("click", () => {
     const next = !sleeve.classList.contains("is-open");
     setOpen(next);
   });
 
-  // Abrir automáticamente al hacer scroll hacia abajo
-  const handleScrollOpen = () => {
-    const currentY = window.scrollY;
-    const scrollingDown = currentY > lastScrollY;
-    lastScrollY = currentY;
-
-    if (!openedByScroll && scrollingDown && currentY > 24) {
-      openedByScroll = true;
+  // Apertura automática con animación al entrar (móvil y escritorio)
+  requestAnimationFrame(() => {
+    setTimeout(() => {
       setOpen(true);
-    }
-  };
-
-  window.addEventListener("scroll", handleScrollOpen, { passive: true });
+    }, 450);
+  });
 });
