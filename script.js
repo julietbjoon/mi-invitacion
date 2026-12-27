@@ -1,15 +1,36 @@
-const sleeveBtn = document.getElementById("sleeveBtn");
-const toggleBtn = document.getElementById("toggleBtn");
-const hint = document.getElementById("hint");
+document.addEventListener("DOMContentLoaded", () => {
+  const sleeve = document.querySelector(".record-sleeve");
+  const toggleBtn = document.querySelector(".toggle-btn");
+  if (!sleeve) return;
 
-function toggleVinyl() {
-  const isOpen = sleeveBtn.classList.toggle("is-open");
-  sleeveBtn.setAttribute("aria-expanded", String(isOpen));
-  toggleBtn.textContent = isOpen ? "Guardar disco" : "Sacar disco";
-  hint.textContent = isOpen
-    ? "Desliza hacia abajo para ver la invitación"
-    : "Toca la portada para sacar el disco";
-}
+  let openedByScroll = false;
+  let lastScrollY = window.scrollY;
 
-sleeveBtn.addEventListener("click", toggleVinyl);
-toggleBtn.addEventListener("click", toggleVinyl);
+  const setOpen = (open) => {
+    sleeve.classList.toggle("is-open", open);
+    sleeve.setAttribute("aria-expanded", String(open));
+    if (toggleBtn) {
+      toggleBtn.textContent = open ? "Guardar disco" : "Sacar disco";
+    }
+  };
+
+  // Mantener clic / botón por si alguien interactúa ahí
+  sleeve.addEventListener("click", () => {
+    const next = !sleeve.classList.contains("is-open");
+    setOpen(next);
+  });
+
+  // Abrir automáticamente al hacer scroll hacia abajo
+  const handleScrollOpen = () => {
+    const currentY = window.scrollY;
+    const scrollingDown = currentY > lastScrollY;
+    lastScrollY = currentY;
+
+    if (!openedByScroll && scrollingDown && currentY > 24) {
+      openedByScroll = true;
+      setOpen(true);
+    }
+  };
+
+  window.addEventListener("scroll", handleScrollOpen, { passive: true });
+});
