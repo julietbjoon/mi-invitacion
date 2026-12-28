@@ -711,7 +711,7 @@ body::after {
   opacity: 0;
   filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.18));
   transition:
-    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.5s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.55s ease;
   will-change: transform, opacity;
 }
@@ -733,7 +733,7 @@ body::after {
   top: 46%;
   left: -20%;
   transform: translate3d(-120px, 8px, 0) rotate(-14deg) scale(0.92);
-  transition-delay: 0.18s;
+  transition-delay: 0.5s;
 }
 
 .photostrip-stage.is-inview .strip-flyer--mid-left {
@@ -746,7 +746,7 @@ body::after {
   bottom: 9%;
   right: -18%;
   transform: translate3d(120px, 12px, 0) rotate(15deg) scale(0.92);
-  transition-delay: 0.34s;
+  transition-delay: 1s;
 }
 
 .photostrip-stage.is-inview .strip-flyer--bottom-right {
