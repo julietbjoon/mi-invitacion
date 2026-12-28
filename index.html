@@ -91,6 +91,259 @@
         <div class="rsvp-box">
           <h2>Confirmar asistencia</h2>
           <p class="muted">Por favor, confírmanos antes del 23 de octubre de 2027.</p>
+          
+          <body>
+
+  <main class="album-card">
+    <!-- Portada estilo disco (1:1) -->
+    <div class="cover-wrapper">
+      <img src="portada.jpg" alt="Save the Date">
+    </div>
+
+    <!-- Mensaje y fecha -->
+    <p class="tag">Save the Date</p>
+    <h1>Andrea &amp; Bea</h1>
+    <p class="date-text">23 de abril de 2028</p>
+
+    <!-- Botones iniciales -->
+    <div id="std-choices" class="choices">
+      <button type="button" id="btn-yes" class="btn btn-primary">Sí, planeo asistir</button>
+      <button type="button" id="btn-no" class="btn btn-secondary">Lamentablemente no puedo ir</button>
+    </div>
+
+    <!-- Formulario SÍ asiste -->
+    <form id="std-yes-form" class="panel">
+      <div class="field">
+        <label class="field-label" for="nombre">Nombre y apellidos *</label>
+        <input type="text" id="nombre" name="nombre" required>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Intolerancias alimenticias o alergias *</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="tiene_intolerancias" value="Ninguna" checked>
+            <span>Ninguna</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="tiene_intolerancias" value="Sí">
+            <span>Sí</span>
+          </label>
+        </div>
+        <div id="intolerancias-detalle-wrap">
+          <input type="text" id="intolerancias" name="intolerancias" placeholder="Indica cuál (ej. gluten, lactosa, frutos secos...)">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="telefono">Teléfono *</label>
+        <input type="tel" id="telefono" name="telefono" required>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="email">Correo electrónico *</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="consentimiento" value="Sí" required>
+        <span>Acepto recibir noticias, invitaciones y más detalles sobre la boda más adelante. *</span>
+      </label>
+
+      <button type="submit" id="submit-yes" class="btn btn-primary">Enviar confirmación</button>
+      <div class="back-wrap">
+        <button type="button" class="btn-back">Cambiar opción</button>
+      </div>
+    </form>
+
+    <!-- Formulario NO asiste -->
+    <form id="std-no-form" class="panel">
+      <div class="field">
+        <label class="field-label" for="nombre_no">Tu nombre *</label>
+        <input type="text" id="nombre_no" name="nombre_no" required placeholder="Ej. Lucía Pérez">
+      </div>
+
+      <button type="submit" id="submit-no" class="btn btn-secondary">Enviar respuesta</button>
+      <div class="back-wrap">
+        <button type="button" class="btn-back">Cambiar opción</button>
+      </div>
+    </form>
+
+    <!-- Agradecimiento SÍ asiste + Calendario -->
+    <div id="std-thanks-yes" class="panel panel-center">
+      <h2>¡Muchas gracias por confirmar!</h2>
+      <p>
+        Agradecemos muchísimo tu futura asistencia. Más adelante recibirás las invitaciones y más información del evento.
+      </p>
+      <button type="button" id="btn-calendar" class="btn btn-secondary">
+        Guardar evento en el calendario
+      </button>
+    </div>
+
+    <!-- Agradecimiento NO asiste -->
+    <div id="std-thanks-no" class="panel panel-center">
+      <h2>Gracias por avisarnos</h2>
+      <p style="margin-bottom:0;">
+        Sentimos mucho que no puedas acompañarnos esta vez. ¡Te tendremos muy presente!
+      </p>
+    </div>
+
+    <p id="std-error" class="error-msg">
+      Ha habido un problema al enviar la respuesta. Por favor, inténtalo de nuevo en unos segundos.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxhjYJXQtYgtZlva8QtEFUPyqG_-gYt5_6_Id4F5fspy6nGwO3b3OQtyJqqvMSGTXjH_w/exec';
+
+      const btnYes = document.getElementById('btn-yes');
+      const btnNo = document.getElementById('btn-no');
+      const backBtns = document.querySelectorAll('.btn-back');
+      const choices = document.getElementById('std-choices');
+      const yesForm = document.getElementById('std-yes-form');
+      const noForm = document.getElementById('std-no-form');
+      const thanksYes = document.getElementById('std-thanks-yes');
+      const thanksNo = document.getElementById('std-thanks-no');
+      const errorMsg = document.getElementById('std-error');
+      const submitYes = document.getElementById('submit-yes');
+      const submitNo = document.getElementById('submit-no');
+      const btnCal = document.getElementById('btn-calendar');
+
+      const radiosIntolerancias = document.querySelectorAll('input[name="tiene_intolerancias"]');
+      const detalleWrap = document.getElementById('intolerancias-detalle-wrap');
+      const detalleInput = document.getElementById('intolerancias');
+
+      radiosIntolerancias.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          if (this.value === 'Sí') {
+            detalleWrap.style.display = 'block';
+            detalleInput.required = true;
+            detalleInput.focus();
+          } else {
+            detalleWrap.style.display = 'none';
+            detalleInput.required = false;
+            detalleInput.value = '';
+          }
+        });
+      });
+
+      btnYes.addEventListener('click', function () {
+        choices.style.display = 'none';
+        noForm.style.display = 'none';
+        errorMsg.style.display = 'none';
+        yesForm.style.display = 'block';
+      });
+
+      btnNo.addEventListener('click', function () {
+        choices.style.display = 'none';
+        yesForm.style.display = 'none';
+        errorMsg.style.display = 'none';
+        noForm.style.display = 'block';
+      });
+
+      backBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          yesForm.style.display = 'none';
+          noForm.style.display = 'none';
+          errorMsg.style.display = 'none';
+          choices.style.display = 'flex';
+        });
+      });
+
+      async function sendToSheet(payload, buttonEl) {
+        const originalText = buttonEl.textContent;
+        buttonEl.disabled = true;
+        buttonEl.textContent = 'Enviando...';
+        errorMsg.style.display = 'none';
+
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          return true;
+        } catch (err) {
+          errorMsg.style.display = 'block';
+          buttonEl.disabled = false;
+          buttonEl.textContent = originalText;
+          return false;
+        }
+      }
+
+      yesForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const formData = new FormData(yesForm);
+        const tieneIntol = formData.get('tiene_intolerancias');
+        const valorIntol = tieneIntol === 'Sí'
+          ? (formData.get('intolerancias') || '').trim()
+          : 'Ninguna';
+
+        const payload = {
+          asistencia: 'Sí asiste',
+          nombre: (formData.get('nombre') || '').trim(),
+          intolerancias: valorIntol,
+          telefono: (formData.get('telefono') || '').trim(),
+          email: (formData.get('email') || '').trim(),
+          consentimiento: formData.get('consentimiento') ? 'Aceptado' : 'No aceptado'
+        };
+
+        const ok = await sendToSheet(payload, submitYes);
+        if (ok) {
+          yesForm.style.display = 'none';
+          thanksYes.style.display = 'block';
+        }
+      });
+
+      noForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const formData = new FormData(noForm);
+        const payload = {
+          asistencia: 'No asiste',
+          nombre: (formData.get('nombre_no') || '').trim(),
+          intolerancias: '',
+          telefono: '',
+          email: '',
+          consentimiento: ''
+        };
+
+        const ok = await sendToSheet(payload, submitNo);
+        if (ok) {
+          noForm.style.display = 'none';
+          thanksNo.style.display = 'block';
+        }
+      });
+
+      btnCal.addEventListener('click', function () {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Save The Date//ES',
+          'BEGIN:VEVENT',
+          'DTSTART:20280423T150000Z',
+          'DTEND:20280423T210000Z',
+          'SUMMARY:Boda de Andrea y Bea',
+          'DESCRIPTION:¡Nos casamos! Más adelante recibirás la invitación con todos los detalles.',
+          'LOCATION:Por confirmar',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'save-the-date-boda.ics');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
           <a
             class="rsvp-btn"
             href="https://forms.google.com"
