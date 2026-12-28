@@ -61,10 +61,36 @@
         </header>
 
         <!-- Photostrip a la izquierda + bloques apilados a la derecha -->
-        <div class="editorial-grid">
-          <div class="photostrip-wrap">
-            <img src="assets/interior.png" alt="Tira de fotos photobooth" />
-          </div>
+<div class="photostrip-stage" data-strip-stickers>
+  <figure class="photostrip-wrap">
+    <img src="assets/interior.png" alt="Recuerdos de la pareja" />
+  </figure>
+
+  <!-- 1) Arriba a la derecha: entra de derecha a izquierda -->
+  <img
+    class="strip-flyer strip-flyer--top-right"
+    src="assets/extra-1.png"
+    alt=""
+    aria-hidden="true"
+  />
+
+  <!-- 2) Mitad: entra de izquierda a derecha -->
+  <img
+    class="strip-flyer strip-flyer--mid-left"
+    src="assets/extra-2.png"
+    alt=""
+    aria-hidden="true"
+  />
+
+  <!-- 3) Abajo a la derecha: entra de derecha a izquierda -->
+  <img
+    class="strip-flyer strip-flyer--bottom-right"
+    src="assets/extra-3.png"
+    alt=""
+    aria-hidden="true"
+  />
+</div>
+
 
           <div class="info-stack">
             <article class="info-card">
