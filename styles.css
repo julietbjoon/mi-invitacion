@@ -733,7 +733,7 @@ body::after {
   top: 46%;
   left: -20%;
   transform: translate3d(-120px, 8px, 0) rotate(-14deg) scale(0.92);
-  transition-delay: 0.5s;
+  transition-delay: 1.5s;
 }
 
 .photostrip-stage.is-inview .strip-flyer--mid-left {
@@ -746,7 +746,7 @@ body::after {
   bottom: 9%;
   right: -18%;
   transform: translate3d(120px, 12px, 0) rotate(15deg) scale(0.92);
-  transition-delay: 1s;
+  transition-delay: 2s;
 }
 
 .photostrip-stage.is-inview .strip-flyer--bottom-right {
@@ -772,3 +772,34 @@ body::after {
     right: -6%;
   }
 }
+
+/* Animación suave de flotación para el querubín */
+@keyframes cherub-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(-3.5deg);
+  }
+}
+
+/* Mantén la entrada del contenedor exterior */
+.photostrip-stage.is-inview .strip-flyer--top-right {
+  opacity: 1;
+  transform: translate3d(-18%, 0, 0) rotate(-6deg) scale(1);
+}
+
+/* Aplica la flotación a la imagen interior una vez que el contenedor entra en vista */
+.photostrip-stage.is-inview .strip-flyer--top-right img {
+  animation: cherub-float 5.8s ease-in-out infinite;
+  animation-delay: 0.95s; /* Empieza justo cuando termina de volar hacia su sitio */
+  will-change: transform;
+}
+
+/* Respeta preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .photostrip-stage.is-inview .strip-flyer--top-right img {
+    animation: none;
+  }
+}
+
