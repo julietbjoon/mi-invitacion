@@ -174,3 +174,30 @@ document.addEventListener("DOMContentLoaded", () => {
     URL.revokeObjectURL(url);
   });
 })();
+
+(function () {
+  const stage = document.querySelector('[data-strip-stickers]');
+  if (!stage) return;
+
+  if (!('IntersectionObserver' in window)) {
+    stage.classList.add('is-inview');
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          stage.classList.add('is-inview');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.2,
+      rootMargin: '0px 0px -40px 0px'
+    }
+  );
+
+  observer.observe(stage);
+})();
